@@ -1,0 +1,11 @@
+# Phase 3 verification
+
+Implemented optional Google OAuth and read-only application access to accounts, locations and selected profile fields. The scope Google requests is broad `business.manage`. Session-bound state, PKCE, encrypted server-side tokens, expiry, reconnect, disconnect and bounded pagination are implemented. A separate, explicitly selected fictional demo path requires no Google authorization. Live failures never switch to demo automatically.
+
+Verification: `npm run lint` and `npm run typecheck` passed; `npm test -- --reporter=dot` passed 82 tests; `npm run build` passed; `npm run test:e2e` passed 52 desktop/mobile browser tests. OAuth and Google API responses were synthetic in these tests. Production demo routes were exercised without mocking the backend and without calling Google.
+
+`node tests/live/phase3-browser.mjs` passed with two actual Cloudflare model turns and the explicitly selected fictional demo profile. The model identified the profile as demo data and said it had not inspected real reviews. No Google authorization request occurred. [Evidence](phase-3-live-ai-demo.json); [desktop](phase-3-live-ai-demo-desktop.png); [mobile](phase-3-live-ai-demo-mobile.png). Automated Chromium emulation is not a physical device test.
+
+The user reports a successful real Google OAuth test after restarting the app: they confirmed business details, selected their Google account, granted `business.manage`, and returned to the app showing “Google authorized.” The user reports profile listing returned HTTP 429 with `quota_limit_value: 0`, reproduced on refresh. This is user-reported evidence; no token, callback code, or customer data is recorded here. The live profile retrieval gate remains **blocked** pending API-project approval and an authorized managed profile. The demo does not establish real profile retrieval, reviews/photos, analysis or the final report.
+
+Storage is ephemeral, bounded and single-process; restarts lose sessions and encrypted credentials. Shared durable session storage and a production security review are required before a scaled deployment. The assignment allows demo data but the user's real-integration acceptance cannot be met until approved access and an authorized profile exist.

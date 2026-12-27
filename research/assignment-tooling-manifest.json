@@ -1,0 +1,531 @@
+{
+  "date": "2026-12-26",
+  "stage": "Tooling preparation only; no implementation plan",
+  "external_skills": [
+    {
+      "name": "ai-sdk",
+      "repo": "vercel/ai",
+      "revision": "731e76e439cce73d988f1bfee2e9ceea47f5e802",
+      "repo_path": "skills/ai-sdk",
+      "installed_path": "/Users/abhishek/.codex/skills/ai-sdk",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "409516114c9f41a66f7dc637808368c0f8be830ee736950c752f6cb414823bdb"
+        }
+      ]
+    },
+    {
+      "name": "playwright",
+      "repo": "openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431",
+      "repo_path": "skills/.curated/playwright",
+      "installed_path": "/Users/abhishek/.codex/skills/playwright",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda"
+        },
+        {
+          "path": "NOTICE.txt",
+          "sha256": "417d5d3372914ecfd9fe102ac1d7dc2119253209f9718d6c222f616876c1904b"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "ddda43720fc566fffa45264be8f17f7745a3cee28d5245d41d3b963bc9967230"
+        },
+        {
+          "path": "assets/playwright-small.svg",
+          "sha256": "f1d213c0f76735d8272c3d3e9fbf71fe7b894e2d1588907044c780f2c33a9732"
+        },
+        {
+          "path": "assets/playwright.png",
+          "sha256": "521669f088c838196c6c852ccc9abdd7234d8f37fc9a8a7a9af7db2d50193381"
+        },
+        {
+          "path": "references/cli.md",
+          "sha256": "7c069a8206ba20b9ddbdc42436b04de30bb3aa4a825ba98680757ee62e954900"
+        },
+        {
+          "path": "references/workflows.md",
+          "sha256": "a2b5835a00ebee3906c146adf7f764f7718ea3f89a8702d86eaa135dfe0fc8c2"
+        },
+        {
+          "path": "scripts/playwright_cli.sh",
+          "sha256": "aa3fdff5d0e4556177f4dfd5f04117e772aa54f94b6a2e34b6c0edf629c6b9b5"
+        }
+      ]
+    },
+    {
+      "name": "vitest",
+      "repo": "antfu/skills",
+      "revision": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+      "repo_path": "skills/vitest",
+      "installed_path": "/Users/abhishek/.codex/skills/vitest",
+      "files": [
+        {
+          "path": "GENERATION.md",
+          "sha256": "d3c242c95edbbcaaef80220ed3674910742720c2d2f14b3da34816664d95268e"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "01c2da913702dcc3f944b93fe92cdc67d594c9126a6c919653d3fb353a5b8e48"
+        },
+        {
+          "path": "references/advanced-environments.md",
+          "sha256": "845c872d9f0d4fccf9b09b20e98a7528869477c3f40273b0b587f51c7ac66429"
+        },
+        {
+          "path": "references/advanced-projects.md",
+          "sha256": "a91fe2033feb5336c18d154c661fa9f417962a3673de9cc468e6dec933891ae2"
+        },
+        {
+          "path": "references/advanced-type-testing.md",
+          "sha256": "88a5c36d3510200e1ebb5181520b4dcf87939d0d49ac58ead30588689340829c"
+        },
+        {
+          "path": "references/advanced-vi.md",
+          "sha256": "48b29696590615ddff5bcf439bdf50f434182e57bb9d1ec83cfca58d344610fc"
+        },
+        {
+          "path": "references/core-cli.md",
+          "sha256": "83dd37b068b183394e60e4b153481d8f541169a98528462c820412ba35406d2c"
+        },
+        {
+          "path": "references/core-config.md",
+          "sha256": "3f3907631a15c60f7cb5876e8d6f9e560e0f6d7addfdc92efd199dbf2c8d92ee"
+        },
+        {
+          "path": "references/core-describe.md",
+          "sha256": "0c99cd75e7808b0abaaf06eb9ad3ba6046fff0054d1624c8983dfae87d1e0827"
+        },
+        {
+          "path": "references/core-expect.md",
+          "sha256": "78415bb54ab5ca1637ac61b39d11fdb277ec3660d484fa43f598f6b15ed1dd98"
+        },
+        {
+          "path": "references/core-hooks.md",
+          "sha256": "2ff9b1700579a8e734ceb1ec783b01d0bd90837094f729bc65e63d5596a172d4"
+        },
+        {
+          "path": "references/core-test-api.md",
+          "sha256": "0529b5cffcdf08fed41e84fa7cb94c1e47eb102a659621b4c81dbea129678ff7"
+        },
+        {
+          "path": "references/features-benchmarking.md",
+          "sha256": "05dcfd9ec2fa2b4cac77bb2ab3dcd09e1f22d99041d51554cb78ea0ed43b0f86"
+        },
+        {
+          "path": "references/features-concurrency.md",
+          "sha256": "c4ee8b0994270ebd97fa903bb8430faea5a823896bbda1a965dbcf93fc48810a"
+        },
+        {
+          "path": "references/features-context.md",
+          "sha256": "9cf4a1f51af7379055f30bc4b9dde72ce2d8d07037a24835d8803774bb456be8"
+        },
+        {
+          "path": "references/features-coverage.md",
+          "sha256": "6c4562fb5f32fe5671dbe593ca8188e9188244650d0d58400587748393006696"
+        },
+        {
+          "path": "references/features-filtering.md",
+          "sha256": "f9effa2a53bc91a19ea6e3efc178e3372c0baf37272344e306b947d172c06369"
+        },
+        {
+          "path": "references/features-mocking.md",
+          "sha256": "174f420516ed47f06d1a55de67d54f35e9fc141e652409e39d1096d18d1cacfc"
+        },
+        {
+          "path": "references/features-reporters.md",
+          "sha256": "62bbec975ef89f0172e0c6fc39182240c8c5bc2ba3c0f209a1e6ca0432bd326a"
+        },
+        {
+          "path": "references/features-snapshots.md",
+          "sha256": "906f5b111b747a7d1396eef82725c23a590e2ecd4c7d4889679a72f40adcc051"
+        },
+        {
+          "path": "references/features-test-tags.md",
+          "sha256": "6e39db1a7b622b0f325a5cec0fca1e78aab4ed14b8e1a8dbe0eb396e7a0f642d"
+        }
+      ]
+    },
+    {
+      "name": "create-readme",
+      "repo": "github/awesome-copilot",
+      "revision": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "repo_path": "skills/create-readme",
+      "installed_path": "/Users/abhishek/.codex/skills/create-readme",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a93f9161bef324e3a1550fc79d4f01b660a3fb7eadc4455677d9ace4da2965ac"
+        }
+      ]
+    },
+    {
+      "name": "promptfoo-provider-setup",
+      "repo": "promptfoo/promptfoo",
+      "revision": "9c63098f1b0f234de965f9ac3ac4e2b376a1443f",
+      "repo_path": "plugins/promptfoo/skills/promptfoo-provider-setup",
+      "installed_path": "/Users/abhishek/.codex/skills/promptfoo-provider-setup",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f3b5016aaaff2d8abcec9c12b16b34228245db46ec3c18483fefe57eda124f72"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "0f0fbe09c9ee060fa1e1ab03bc284fc6ae00286bf77e17ac151ce0ceb807b3da"
+        },
+        {
+          "path": "references/application-discovery.md",
+          "sha256": "eacbe0984c35f905398ab28e5126565c8bec3ab359ccb317029abc6dcb41010b"
+        },
+        {
+          "path": "references/http-provider.md",
+          "sha256": "2b07c50ccfb273e8256254eff28d13c7787376994f9b02799f48897f84831341"
+        },
+        {
+          "path": "references/local-prerequisites.md",
+          "sha256": "6c40753c3497c9c47d1d32480ebc4c3918dfa605c279da14e4f8ef264db91acd"
+        },
+        {
+          "path": "references/provider-patterns.md",
+          "sha256": "95bf52de3f8a273c012a9f643ab4550f39d8aef5080f2ed1e30d09a54c2d4c26"
+        },
+        {
+          "path": "scripts/openapi-helpers.mjs",
+          "sha256": "6736225faa02bf54cdfa1b526c5d2defb7399321d8a2dd9e8d277a1b92ff019b"
+        },
+        {
+          "path": "scripts/openapi-operation-to-config.mjs",
+          "sha256": "3015326fc6a9d27349d0e8c9e7b1d7831369ae24bca89ba3c7cd578461d58bd0"
+        },
+        {
+          "path": "scripts/response-contract.mjs",
+          "sha256": "999d97a338e41e74784dbb0a7a57884ee0899219f2877c6c9b25c5e3dc222267"
+        },
+        {
+          "path": "scripts/vendor/LICENSE",
+          "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+        },
+        {
+          "path": "scripts/vendor/js-yaml.mjs",
+          "sha256": "6cd26e4f20dbf81ede5cc19ef86e6a03fe95e22f34d358e0f20a83357d93b1d1"
+        }
+      ]
+    },
+    {
+      "name": "promptfoo-evals",
+      "repo": "promptfoo/promptfoo",
+      "revision": "9c63098f1b0f234de965f9ac3ac4e2b376a1443f",
+      "repo_path": "plugins/promptfoo/skills/promptfoo-evals",
+      "installed_path": "/Users/abhishek/.codex/skills/promptfoo-evals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b2f3605f7b9bf67ef7d985ebd7d2b1f22d3ffb6b59b5a4558c8c31680775ff3b"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "sha256": "9632b009a937b9ed6d4c9319e6b0c2a2cc20f3b4d0dac78cc90cbeef1f6f7b83"
+        },
+        {
+          "path": "references/eval-patterns.md",
+          "sha256": "6a546f974d815ad4420ab40884284bf7853b5cdfcdad7c398280be61db7e0f26"
+        }
+      ]
+    },
+    {
+      "name": "shadcn",
+      "repo": "shadcn-ui/ui",
+      "revision": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+      "repo_path": "skills/shadcn",
+      "installed_path": "/Users/abhishek/.codex/skills/shadcn",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a9e44a898edb290a402333f9c0562a5d0a14882f945decdf676f754d8077f455"
+        },
+        {
+          "path": "agents/openai.yml",
+          "sha256": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d"
+        },
+        {
+          "path": "assets/shadcn-small.png",
+          "sha256": "0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7"
+        },
+        {
+          "path": "assets/shadcn.png",
+          "sha256": "7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7"
+        },
+        {
+          "path": "assets/showcase/color-pair.tsx",
+          "sha256": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4"
+        },
+        {
+          "path": "assets/showcase/preview-states.css",
+          "sha256": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e"
+        },
+        {
+          "path": "assets/showcase/state-matrix.tsx",
+          "sha256": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458"
+        },
+        {
+          "path": "cli.md",
+          "sha256": "f774a3521897a62536a9865da7b48e8e5d9bbb0a2c7699c410bce727411cabec"
+        },
+        {
+          "path": "customization.md",
+          "sha256": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9"
+        },
+        {
+          "path": "design-system-page.md",
+          "sha256": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328"
+        },
+        {
+          "path": "design-system.md",
+          "sha256": "24dad0d9818bea251d7e20e48ae537c2ee42847feccf3f08c025167acec3a619"
+        },
+        {
+          "path": "evals/evals.json",
+          "sha256": "28800b5805110c478b354796b664b6962ce1c5c4c53e4a850f7472850222f603"
+        },
+        {
+          "path": "mcp.md",
+          "sha256": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8"
+        },
+        {
+          "path": "registry.md",
+          "sha256": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05"
+        },
+        {
+          "path": "rules/base-vs-radix.md",
+          "sha256": "df2753285e78ae87a7495c9b0904f0af6a349c768daa87a86d77bb9312665129"
+        },
+        {
+          "path": "rules/chat.md",
+          "sha256": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95"
+        },
+        {
+          "path": "rules/composition.md",
+          "sha256": "6996d0c1953382579aa0427ceb6b1812e45401f601fe9203c0074e9360607507"
+        },
+        {
+          "path": "rules/forms.md",
+          "sha256": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c"
+        },
+        {
+          "path": "rules/icons.md",
+          "sha256": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535"
+        },
+        {
+          "path": "rules/styling.md",
+          "sha256": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c"
+        },
+        {
+          "path": "rules/ui-sdk.md",
+          "sha256": "acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df"
+        },
+        {
+          "path": "scripts/showcase-coverage.mjs",
+          "sha256": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa"
+        }
+      ]
+    },
+    {
+      "name": "api-design-principles",
+      "repo": "wshobson/agents",
+      "revision": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "repo_path": "plugins/backend-development/skills/api-design-principles",
+      "installed_path": "/Users/abhishek/.codex/skills/api-design-principles",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1f6166c23c0a0f32d703c19d84b3c30c2873daefb9e8732339a009934fa17013"
+        },
+        {
+          "path": "assets/api-design-checklist.md",
+          "sha256": "ef98cb8910cdc555514198df7becc6de8b04e1a98e2291b1440bc62e14cd07e5"
+        },
+        {
+          "path": "assets/rest-api-template.py",
+          "sha256": "ff594a173b353fd359a6d7e391a6e15324434a5754cc51ae9a90a2e3625dd0c9"
+        },
+        {
+          "path": "references/details.md",
+          "sha256": "e8b19b192ab1e1e99a5d7fed285670c2cfc0f23877338efe68da56eeaeaf1649"
+        },
+        {
+          "path": "references/graphql-schema-design.md",
+          "sha256": "918937ba5341e589458874f2c48a8a188af61741d5ee19977fcf029dfe160a67"
+        },
+        {
+          "path": "references/rest-best-practices.md",
+          "sha256": "675fbafdd5a6d5ac2c17ab97e17c90aa0a10c2a5608860128a8be14764130fae"
+        }
+      ]
+    },
+    {
+      "name": "accessibility",
+      "repo": "addyosmani/web-quality-skills",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "repo_path": "skills/accessibility",
+      "installed_path": "/Users/abhishek/.codex/skills/accessibility",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9f17dd4145a0ea06cdc8b728c6a3b9388fc6f83ca734dc29702207a6a44b0486"
+        },
+        {
+          "path": "references/A11Y-PATTERNS.md",
+          "sha256": "f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140"
+        },
+        {
+          "path": "references/WCAG.md",
+          "sha256": "16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361"
+        }
+      ]
+    }
+  ],
+  "project_skills": [
+    ".agents/skills/branvidia-data-reports",
+    ".agents/skills/branvidia-gbp-workflow",
+    ".agents/skills/branvidia-quality-checks"
+  ],
+  "agents": [
+    {
+      "name": "branvidia_ai_analysis",
+      "path": ".codex/agents/branvidia-ai-analysis.toml"
+    },
+    {
+      "name": "branvidia_ai_evaluator",
+      "path": ".codex/agents/branvidia-ai-evaluator.toml"
+    },
+    {
+      "name": "branvidia_backend_data",
+      "path": ".codex/agents/branvidia-backend-data.toml"
+    },
+    {
+      "name": "branvidia_delivery",
+      "path": ".codex/agents/branvidia-delivery.toml"
+    },
+    {
+      "name": "branvidia_frontend",
+      "path": ".codex/agents/branvidia-frontend.toml"
+    },
+    {
+      "name": "branvidia_google_integration",
+      "path": ".codex/agents/branvidia-google-integration.toml"
+    },
+    {
+      "name": "branvidia_qa",
+      "path": ".codex/agents/branvidia-qa.toml"
+    },
+    {
+      "name": "branvidia_reviewer",
+      "path": ".codex/agents/branvidia-reviewer.toml"
+    },
+    {
+      "name": "branvidia_ux_designer",
+      "path": ".codex/agents/branvidia-ux-designer.toml"
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a52d6a9459e9b4f77844fffab0de3fce0b44d97bec4d02ecec8b87e3f34a1a0f"
+    },
+    {
+      "path": "research/assignment-tooling-setup.md",
+      "sha256": "612dc493aaf30be8af5f379a57e7b18277d0e2db6ee953fb35fc5240a6ef2ef1"
+    },
+    {
+      "path": "research/assignment-tooling-coverage.md",
+      "sha256": "e51b86c876886e73e8fbe7bb8fc8c54d476cb5c3599d9a005d4f084a71d7b9e8"
+    },
+    {
+      "path": "research/skill-compatibility-adjustments.json",
+      "sha256": "1aa4aba3562356536b04dd7d61230b2a985d1645010f257037d405c2e983c963"
+    },
+    {
+      "path": "research/upstream-skill-selections.json",
+      "sha256": "d18494d86acf8929a9829cf97485cadf02155770ea937b930e29dcab5881d804"
+    },
+    {
+      "path": ".agents/skills/branvidia-data-reports/SKILL.md",
+      "sha256": "fa44c251ed153dd31df2eccd64989218b2a50588d2d934591c5a7b92bb5a3b66"
+    },
+    {
+      "path": ".agents/skills/branvidia-data-reports/agents/openai.yaml",
+      "sha256": "e6474ae1bec0678cd64ae1e18a52e254a82d73f1edb68d789e8c39fe50ed4dd9"
+    },
+    {
+      "path": ".agents/skills/branvidia-gbp-workflow/SKILL.md",
+      "sha256": "7254e5cc976bb6e3fb1e06743a14f11bdeeab4ce83521f375ba6517b1c744a08"
+    },
+    {
+      "path": ".agents/skills/branvidia-gbp-workflow/agents/openai.yaml",
+      "sha256": "0b7f16d33f75837e1d78b424dbd97fa265ce0bc6374ea430fd74c05ddccac874"
+    },
+    {
+      "path": ".agents/skills/branvidia-gbp-workflow/references/google-business-profile.md",
+      "sha256": "c58a2072c05bf2b097a531351792a3898877f2df60bb1fb6f99124f71fbf5c28"
+    },
+    {
+      "path": ".agents/skills/branvidia-quality-checks/SKILL.md",
+      "sha256": "43517409c6f0423d0f563e76205ad49da327d898d797d2e85457de4a596f3131"
+    },
+    {
+      "path": ".agents/skills/branvidia-quality-checks/agents/openai.yaml",
+      "sha256": "60a97ff534a4b3e09773e41f624341c0894f380f8a7474017ea8ba409c59d964"
+    },
+    {
+      "path": ".codex/agents/branvidia-ai-analysis.toml",
+      "sha256": "9c629693f355f5664fef515311762c92828f0e68063b295d79224695a8749b69"
+    },
+    {
+      "path": ".codex/agents/branvidia-ai-evaluator.toml",
+      "sha256": "5fa244dd156f9d34ce2877d3f373c7d28fbe872b1e8df157d3678ec8b10af799"
+    },
+    {
+      "path": ".codex/agents/branvidia-backend-data.toml",
+      "sha256": "ef1e98f029460f3d2d85abe86153461ebde01429ffd23773cf5ed7fa09835948"
+    },
+    {
+      "path": ".codex/agents/branvidia-delivery.toml",
+      "sha256": "3d87db82f215f851b544c0dd86c49785e7aa379a918f8e42ccfa3ceea0e09ac0"
+    },
+    {
+      "path": ".codex/agents/branvidia-frontend.toml",
+      "sha256": "e0513bd3efd7906a83bee8dd1b4ad80f7b196f4adaa61139391a7a6984021fc8"
+    },
+    {
+      "path": ".codex/agents/branvidia-google-integration.toml",
+      "sha256": "c44c4afee2b5509d409a1b8e8922b33c1e8f076c5f0490ba8ab98c104e5cfa64"
+    },
+    {
+      "path": ".codex/agents/branvidia-qa.toml",
+      "sha256": "8acffed3b196c1793735f6b860663065aae3877e3a7b03a9437d6a5cd8dc9ff1"
+    },
+    {
+      "path": ".codex/agents/branvidia-reviewer.toml",
+      "sha256": "97de3558585d53a1f213be2a1c4b6a9cd7249d8c71c2f4f38498cbafec9b5387"
+    },
+    {
+      "path": ".codex/agents/branvidia-ux-designer.toml",
+      "sha256": "5935e31dd534b568f2faa808c226bc3776b3c740c4e8ac2aabd2dd8808e7f19c"
+    }
+  ],
+  "validation": {
+    "skills": "12 pass bundled quick_validate.py",
+    "agents": "nine TOMLs parse; fields and unique names verified; no model or permission overrides",
+    "local_links": "All SKILL.md relative Markdown links resolve",
+    "behaviour": "Independent failure-case review found unauthorized history access, inconsistent export, unsupported image/score claims and false live-verification claim",
+    "runtime": "No app, model, Google OAuth, browser binary or native named-agent invocation tested"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "assets": [
+    {
+      "file": "conversation.png",
+      "purpose": "Original decorative conversation-to-clarity sculpture for the website hero",
+      "source": "Built-in OpenAI image_gen tool, generated for this project",
+      "generatedAt": "2026-12-26",
+      "prompt": "Create an original premium 3D editorial illustration for a business discovery assistant website. Two softly rounded interlocking speech forms, one deep rich violet translucent glass, one warm white matte ceramic, with a small floating violet orb and subtle teal accent. Sculptural, tactile, sophisticated art direction, soft studio shadows, warm pale lavender seamless background. Centered composition with generous breathing room, landscape 3:2. No text, no letters, no charts, no UI screenshot, no logos, no watermark. It represents conversation turning into clarity. Beautiful restrained object photography, clean light background compatible with #F7F7FB.",
+      "dimensions": {"width": 1536, "height": 1024},
+      "delivery": "Next.js Image with responsive sizes, reserved dimensions and priority hero loading",
+      "restrictions": "Decorative only; never use as business photo evidence or a Google asset"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "repo": "antfu/skills",
+    "ref": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+    "paths": [
+      "skills/vitest"
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "ref": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+    "paths": [
+      "skills/create-readme"
+    ]
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "ref": "9c63098f1b0f234de965f9ac3ac4e2b376a1443f",
+    "paths": [
+      "plugins/promptfoo/skills/promptfoo-provider-setup",
+      "plugins/promptfoo/skills/promptfoo-evals"
+    ]
+  },
+  {
+    "repo": "shadcn-ui/ui",
+    "ref": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+    "paths": [
+      "skills/shadcn"
+    ]
+  },
+  {
+    "repo": "wshobson/agents",
+    "ref": "6bd882757248cbe78282d8625b61fec169bf3045",
+    "paths": [
+      "plugins/backend-development/skills/api-design-principles"
+    ]
+  },
+  {
+    "repo": "addyosmani/web-quality-skills",
+    "ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "paths": [
+      "skills/accessibility"
+    ]
+  }
+]

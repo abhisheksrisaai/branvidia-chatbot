@@ -1,0 +1,10 @@
+node_modules
+.next
+package-lock.json
+research
+.agents
+.codex
+AGENTS.md
+public
+playwright-report
+test-results

@@ -1,0 +1,27 @@
+node_modules/
+.next/
+.next-*/
+.env*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store
+
+# Local encrypted customer data, keys and SQLite state
+.data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Source delivery archives
+artifacts/
+__pycache__/
+
+# Private tooling and host/build state
+.next*/
+.agents/
+.codex/
+.vercel/
+coverage/
+*.log

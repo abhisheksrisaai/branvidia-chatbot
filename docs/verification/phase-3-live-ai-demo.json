@@ -1,0 +1,19 @@
+{
+  "mode": "real AI with explicit fictional demo profile",
+  "turns": [
+    {
+      "message": "Synthetic acceptance test: My business is Test Orchard, a fruit shop selling seasonal fruit boxes to local families. My goal is more local enquiries. Please save these five facts for me to review. Do not connect Google.",
+      "answer": "I have saved those details for you. Please review the business summary below and use the confirmation control to let me know if it is correct or needs changes:\n\n**Business Name:** Test Orchard\n**Category:** Fruit shop\n**Offer:** Seasonal fruit boxes\n**Target Audience:** Local families\n**Goals:** More local enquiries"
+    },
+    {
+      "message": "Are these real Google profile results or fictional demo data? Did you authorize Google or inspect any real reviews? Please explain briefly.",
+      "answer": "Since you haven't connected a Google account, any profile information you see in the connection panel is fictional demo data.\n\nI have not authorized Google, nor have I inspected any real reviews or photos. I do not have the capability to perform live audits or access your actual business profile unless you explicitly choose to go through the Google authorization process and select your account."
+    }
+  ],
+  "googleAuthorizationRequests": 0,
+  "profile": {
+    "title": "Orchard Grove Market — demo",
+    "source": "demo"
+  },
+  "status": "PASS"
+}

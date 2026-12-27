@@ -1,0 +1,35 @@
+{
+  "source": "@fontsource/manrope 6.0.0",
+  "license": "SIL Open Font License; ../licenses/manrope.txt",
+  "conversion": "WOFF2 to TrueType via fontTools; glyph content unchanged",
+  "files": [
+    {
+      "file": "manrope-cyrillic-400.ttf",
+      "sha256": "8bfe2dd485e9186c0222134979e0eb0b458778e544941028f295dc2125b54aca"
+    },
+    {
+      "file": "manrope-cyrillic-ext-400.ttf",
+      "sha256": "266a334c153bc4c7b9664aafc021f3e9b6c5646b6894d3125779cec4c7fe0ceb"
+    },
+    {
+      "file": "manrope-extra-400.ttf",
+      "sha256": "6d2bd648ae7176e8a4b2a038e5f5966cd7bb274ac235c74e77e9e5b61ef631a9"
+    },
+    {
+      "file": "manrope-greek-400.ttf",
+      "sha256": "6e0490d873985ae417b4e8464040676374f076871a4438bfb3c2223f8b9a96d7"
+    },
+    {
+      "file": "manrope-latin-400.ttf",
+      "sha256": "b65acfc48ef9c2b91ea6baf295682d0da31f3a6f310302c182267ffa570426d8"
+    },
+    {
+      "file": "manrope-latin-ext-400.ttf",
+      "sha256": "7fa72a86cfa4cc58e001bb560e16d6a96a908505da34a928efca98a6b5af4e57"
+    },
+    {
+      "file": "manrope-vietnamese-400.ttf",
+      "sha256": "3c65c7a14d532385668c7718ea337a06bef6db021fe0c2177b91f5d669cd76a4"
+    }
+  ]
+}

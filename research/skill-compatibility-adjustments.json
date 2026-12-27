@@ -1,0 +1,17 @@
+[
+  {
+    "skill": "shadcn",
+    "source_revision": "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+    "change": "Removed only user-invocable: false from YAML frontmatter because the bundled Codex skill validator rejects this field. Body and allowed-tools unchanged.",
+    "original_sha256": "d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944",
+    "installed_sha256": "a9e44a898edb290a402333f9c0562a5d0a14882f945decdf676f754d8077f455"
+  },
+  {
+    "skill": "accessibility",
+    "source_revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "change": "Corrected contrast-size thresholds from px to pt against W3C guidance and removed the optional link to an uninstalled sibling skill. Other instructions unchanged.",
+    "original_sha256": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d",
+    "installed_sha256": "9f17dd4145a0ea06cdc8b728c6a3b9388fc6f83ca734dc29702207a6a44b0486",
+    "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  }
+]
