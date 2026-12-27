@@ -47,7 +47,11 @@
     ".next-live-durable/types/**/*.ts",
     ".next-live-durable/dev/types/**/*.ts",
     ".next-audit-fixes/types/**/*.ts",
-    ".next-audit-fixes/dev/types/**/*.ts"
+    ".next-audit-fixes/dev/types/**/*.ts",
+    ".next-ux/types/**/*.ts",
+    ".next-ux/dev/types/**/*.ts",
+    ".next-ux-final/types/**/*.ts",
+    ".next-ux-final/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

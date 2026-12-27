@@ -5,6 +5,7 @@ export type GoogleAccount = {
   type: string;
 };
 export type GoogleLocation = {
+  category?: string | null;
   name: string;
   title: string;
   address: string;

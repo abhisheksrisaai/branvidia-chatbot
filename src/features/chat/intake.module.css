@@ -1,0 +1,13 @@
+.details { width: 100%; max-width: 680px; margin: 10px auto 18px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+.details h2 { margin: 0 0 12px; font-size: 17px; }
+.details dl { display: grid; gap: 10px; margin: 0; }
+.details dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; }
+.details dt { font-size: 12px; color: var(--muted); }
+.details dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.details p { font-size: 12px; line-height: 1.6; margin-top: 12px; }
+.actions, .quickReplies { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.ready { width: 100%; max-width: 680px; margin: 8px auto 16px; font-size: 14px; color: #315d4c; }
+.quickReplies { margin: 0 0 12px; }
+.quickReplies button { border: 1px solid var(--border); border-radius: 999px; background: var(--bg); padding: 8px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.quickReplies button:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+@media(max-width: 540px) { .details dl > div { grid-template-columns: 1fr; gap: 3px; } .details { padding: 15px; } }

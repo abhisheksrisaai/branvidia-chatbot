@@ -53,13 +53,11 @@ test("draft survives views, Google information can be cancelled, report is hones
   page,
 }) => {
   await page.goto("/workspace");
-  await page
-    .getByRole("button", { name: "Explore Branvidia’s services" })
-    .click();
+
   const message = page.getByRole("textbox", {
     name: "Message the Branvidia assistant",
   });
-  await expect(message).toHaveValue("Explore Branvidia’s services");
+  await expect(message).toHaveValue("");
   await message.fill("My business draft");
   await expect(
     page.getByRole("button", { name: "Send message", exact: true }),
@@ -77,19 +75,19 @@ test("draft survives views, Google information can be cancelled, report is hones
     .getByRole("button", { name: "Your business", exact: true })
     .click();
   await expect(page.getByText("Not provided yet")).toHaveCount(5);
-  await page.getByRole("button", { name: /About connecting Google/ }).click();
+  await page.getByRole("button", { name: "Review & confirm details", exact:true }).click();
   await expect(page.getByRole("dialog")).toContainText(
-    "No authorization has been requested",
+    "Review and correct",
   );
-  await page.getByRole("button", { name: "Close Google connection" }).click();
+  await page.getByRole("button", { name: "Close dialog" }).click();
   await expect(
-    page.getByRole("button", { name: /About connecting Google/ }),
+    page.getByRole("button", { name: "Review & confirm details", exact:true }),
   ).toBeFocused();
   await page.getByRole("button", { name: "Your report", exact: true }).click();
   await expect(
-    page.getByText("No analysis has been run.", { exact: false }),
+    page.getByRole("heading",{name:"Choose a profile to start your report.",exact:true}),
   ).toBeVisible();
-  await expect(page.locator(".report-sections h2")).toHaveCount(8);
+  await expect(page.getByRole("link",{name:"Go to Saved",exact:true})).toBeVisible();
   await page.getByRole("button", { name: "Conversation", exact: true }).click();
   await expect(message).toHaveValue("My business draft");
 });
@@ -112,7 +110,7 @@ test("accessible screens, dialogs and responsive reflow", async ({ page }) => {
   await page
     .getByRole("button", { name: "Your business", exact: true })
     .click();
-  await page.getByRole("button", { name: /About connecting Google/ }).click();
+  await page.getByRole("button", { name: "Review & confirm details", exact:true }).click();
   expect(
     (
       await new AxeBuilder({ page })
@@ -193,7 +191,7 @@ test("navigation, report accessibility, image layout stability and zoom reflow",
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.getByRole("link", { name: "Meet your assistant" }).click();
+  await page.getByRole("link", { name: "Explore your business" }).click();
   await page
     .getByRole("textbox", { name: "Message the Branvidia assistant" })
     .fill("A longer draft at a magnified viewport");

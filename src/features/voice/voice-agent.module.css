@@ -127,3 +127,16 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2s; }
 }
+.previewNote { width: 100%; margin: 0; font-size: .8rem; line-height: 1.5; color: #5d5966; }
+.recording time { font-variant-numeric: tabular-nums; font-weight: 700; }
+@media (max-width:540px) {
+  .panel {
+    position:fixed;
+    z-index:40;
+    right:12px;
+    bottom:max(12px, env(safe-area-inset-bottom));
+    width:calc(100vw - 24px);
+    max-height:calc(var(--visual-viewport-height,100dvh) - 32px);
+    overflow:auto;
+  }
+}

@@ -620,7 +620,7 @@ async function locations(
   for (let page = 0; page < GOOGLE_LIMITS.maxPages; page++) {
     const url = new URL(`${LOCATIONS_BASE}/${accountName}/locations`);
     url.searchParams.set("pageSize", "100");
-    url.searchParams.set("readMask", "name,title,storefrontAddress");
+    url.searchParams.set("readMask", "name,title,storefrontAddress,categories");
     if (next) url.searchParams.set("pageToken", next);
     let parsed;
     try {
@@ -821,14 +821,14 @@ export async function disconnectGoogle(
 }
 
 /** Revalidate the selected account/location against the current authorization before reading evidence. */
-export async function retrieveGoogleEvidence(session: GuestSession, signal: AbortSignal) {
+export async function retrieveGoogleEvidence(session: GuestSession, signal: AbortSignal, onStage?: (stage: "reviews" | "photos") => void) {
   const { readGoogleEvidence } = await import("./evidence");
   return operation(session, async (value, generation) => {
     const profile = googleStatus(session).selectedProfile;
     if (value.connection !== "connected" || profile?.source !== "google") throw new ChatError("GOOGLE_PROFILE_REQUIRED", "Select an authorized Google Business Profile before analysis.", 409);
     const allowed = await locations(session, value, generation, profile.accountName);
     if (!allowed.locations.some(location => location.name === profile.name)) throw new ChatError("GOOGLE_LOCATION_FORBIDDEN", "This profile is no longer accessible through your account.", 403);
-    const result = await readGoogleEvidence(`${profile.accountName}/${profile.name}`, url => googleGet(session, value, generation, url), signal);
+    const result = await readGoogleEvidence(`${profile.accountName}/${profile.name}`, url => googleGet(session, value, generation, url), signal, onStage);
     assertCurrent(session, value, generation);
     if (googleStatus(session).selectedProfile !== profile) throw new ChatError("GOOGLE_CONNECTION_CHANGED", "The selected profile changed. Start analysis again.", 409);
     return result;

@@ -25,9 +25,7 @@ export default function Home() {
           <a href="#expertise">Our expertise</a>
           <a href="#how-it-works">How it works</a>
         </nav>
-        <Link className="button outline header-cta" href="/workspace">
-          Meet your assistant <ArrowUpRight size={16} />
-        </Link>
+
       </header>
       <main id="main">
         <section className="hero container">
@@ -43,8 +41,9 @@ export default function Home() {
               <span>to get started.</span>
             </h1>
             <p className="hero-description">
-              Every business has a story. Let’s understand yours, explore your
-              online presence, and find a thoughtful way forward.
+              An AI assistant that reviews your Google Business Profile and turns
+              reviews and photos into a ranked action plan. Connect Google or try
+              the clearly labelled demo.
             </p>
             <div className="hero-actions">
               <Link href="/workspace" className="button primary">
@@ -74,14 +73,14 @@ export default function Home() {
               priority
               sizes="(max-width: 760px) 100vw, 50vw"
             />
-            <div className="art-note">
+            <Link className="art-note" href="/workspace" aria-label="Start your business review" style={{ color: "inherit", textDecoration: "none" }}>
               <span className="note-line" />
               <div>
                 <strong>From conversation to clarity</strong>
                 <span>Understand. Discover. Move forward.</span>
               </div>
               <ArrowUpRight size={21} />
-            </div>
+            </Link>
             <span className="art-index">01 / THE START OF SOMETHING</span>
           </div>
         </section>
@@ -139,9 +138,7 @@ export default function Home() {
                   Build on what you learn.
                 </h2>
               </div>
-              <Link className="text-link" href="/workspace">
-                Explore the assistant <ArrowUpRight size={18} />
-              </Link>
+
             </div>
             <ol className="steps">
               {[
@@ -170,8 +167,8 @@ export default function Home() {
               ))}
             </ol>
             <p className="availability-note">
-              Start with a conversation. Connecting Google is optional.
-              Start a conversation, confirm your business details, then choose a Google or clearly labelled demo profile to analyze.
+              Confirm your business details, then choose your Google profile or
+              the fictional demo. Connecting Google is always optional.
             </p>
           </div>
         </section>

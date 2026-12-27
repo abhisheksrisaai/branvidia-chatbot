@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { emptyContext } from "./chat-fixtures";
 
 test.beforeEach(async ({ page }) => {
+  await page.route("**/api/analysis", route=>route.fulfill({json:{status:"idle",stage:null,report:null}}));
   await page.addInitScript(() => {
     const state = window as typeof window & { __voiceMicCalls?: number; __voiceDenied?: boolean };
     state.__voiceMicCalls = 0;
@@ -68,9 +69,12 @@ test("voice stays off until requested, then uses the shared conversation and sho
   await expect(panel).toContainText("Your recording is sent to Cloudflare for transcription");
   expect(await page.evaluate(() => (window as typeof window & { __voiceMicCalls?: number }).__voiceMicCalls)).toBe(0);
   await panel.getByRole("button", { name: "Start speaking" }).click();
-  await expect(panel).toContainText("Recording · up to 15 seconds");
-  await panel.getByRole("button", { name: "Send voice message" }).click();
+  await expect(panel).toContainText("up to 15 seconds");
+  await expect(panel.getByLabel("Recording duration")).toHaveText(/0:\d{2}/);
+  await panel.getByRole("button", { name: "Stop & review recording" }).click();
   await expect(panel.getByLabel("Review or correct what I heard")).toHaveValue("Tell me about nucleus.");
+  await expect(panel).toContainText("This preview has not been sent to the assistant");
+  expect(correctedTranscript).toBe("");
   await panel.getByLabel("Review or correct what I heard").fill("Tell me about Neuclias.");
   await panel.getByRole("button", { name: "Send to assistant" }).click();
   await expect(panel).toContainText("You said");
@@ -78,7 +82,7 @@ test("voice stays off until requested, then uses the shared conversation and sho
   await expect(page.getByText("Neuclias is Branvidia’s website assistant subscription.", { exact: true })).toBeVisible();
   await expect(panel.getByRole("button", { name: "Interrupt and speak" })).toBeVisible();
   await panel.getByRole("button", { name: "Interrupt and speak" }).click();
-  await expect(panel).toContainText("Recording · up to 15 seconds");
+  await expect(panel).toContainText("up to 15 seconds");
   expect(await page.evaluate(() => (window as typeof window & { __voiceMicCalls?: number }).__voiceMicCalls)).toBe(2);
   await panel.getByRole("button", { name: "Cancel" }).click();
   expect(requestType).toBe("audio/webm");

@@ -7,9 +7,10 @@ const page = z.object({ nextPageToken: z.string().max(4096).optional(), reviews:
 export function safeGoogleImage(value: string): URL | null {
   try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password && !url.port && /(^|\.)googleusercontent\.com$/.test(url.hostname) ? url : null; } catch { return null; }
 }
-export async function readGoogleEvidence(parent: string, get: (url: URL) => Promise<unknown>, signal: AbortSignal): Promise<GoogleEvidence> {
+export async function readGoogleEvidence(parent: string, get: (url: URL) => Promise<unknown>, signal: AbortSignal, onStage?: (stage: "reviews" | "photos") => void): Promise<GoogleEvidence> {
   const result: GoogleEvidence = { reviews: [], photos: [], reviewsComplete: false, mediaComplete: false, warnings: [], collectedAt: new Date().toISOString() };
   for (const kind of ["reviews", "media"] as const) {
+    onStage?.(kind === "reviews" ? "reviews" : "photos");
     let next: string | undefined; const seen = new Set<string>(); const ids = new Set<string>();
     try {
       for (let index = 0; index < 3; index++) {

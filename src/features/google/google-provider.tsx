@@ -291,7 +291,7 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
     );
   }, [chat]);
 
-  async function chooseAccount(value: string) {
+  const chooseAccount = useCallback(async (value: string) => {
     if (activeMutation.current || loading) return;
     const version = ++locationRevision.current;
     setAccountName(value);
@@ -315,7 +315,11 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
     } finally {
       if (version === locationRevision.current) setLocationsLoading(false);
     }
-  }
+  }, [loading, showError]);
+
+  useEffect(() => {
+    if (!loading && !working && accounts?.length === 1 && !accountName) queueMicrotask(() => void chooseAccount(accounts[0].name));
+  }, [accounts, accountName, loading, working, chooseAccount]);
 
   async function connect() {
     if (
@@ -413,7 +417,7 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
       setStatus(next);
       setSelectedForVersion(null);
       setNotice(
-        "Fictional demo data · No Google authorization. Choose a demo profile to explore the flow.",
+        "Choose a demo profile to explore.",
       );
       const result = await requestGoogle<GoogleAccountsResponse>("accounts");
       if (
@@ -489,10 +493,11 @@ export function GoogleProvider({ children }: { children: ReactNode }) {
           : previous,
       );
       setSelectedForVersion(businessVersion);
+      window.dispatchEvent(new Event("branvidia:profile-selected"));
       setNotice(
         next.profile.source === "demo"
-          ? "Fictional demo data · No Google authorization. Your demo profile is ready to review; no AI analysis has run yet."
-          : "Your selected Business Profile is ready to review. No analysis has been run yet.",
+          ? "Demo profile selected. Open Your report to see analysis progress and findings."
+          : "Profile selected. Open Your report to see analysis progress and findings.",
       );
     } catch (cause) {
       if (businessVersion === currentContext.current.version) showError(cause);

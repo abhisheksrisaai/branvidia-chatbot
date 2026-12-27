@@ -21,6 +21,7 @@ export const syntheticContext = {
 
 /** Browser-only synthetic transport. No production mock flag or provider fallback. */
 export async function mockSession(page: Page, chat = false) {
+  await page.route("**/api/analysis", route=>route.fulfill({json:{status:"idle",stage:null,report:null}}));
   await page.route("**/api/session", (route) =>
     route.fulfill({
       json: { messages: [], context: emptyContext, availability: { chat } },

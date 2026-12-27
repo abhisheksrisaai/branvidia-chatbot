@@ -1,0 +1,11 @@
+.group { border: 0; padding: 0; margin: 18px 0; min-width: 0; display: grid; gap: 10px; }
+.group legend { font-weight: 650; padding-bottom: 10px; font-size: 14px; }
+.card { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--border, #ded6eb); border-radius: 14px; cursor: pointer; background: white; min-width: 0; }
+.card:has(input:checked) { background: #f5effd; border-color: #5524a3; }
+.card:has(input:focus-visible) { outline: 3px solid #9c76d9; outline-offset: 2px; }
+.card input { margin-top: 4px; flex-shrink: 0; accent-color: #5524a3; }
+.card > span { display: grid; gap: 5px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.card strong { font-size: 14px; }
+.card span span { font-size: 13px; color: #5c5269; }
+.badge { width: fit-content; padding: 2px 7px; border-radius: 20px; background: #eee8f7; }
+.avatar { flex-shrink: 0; color: #5524a3; }

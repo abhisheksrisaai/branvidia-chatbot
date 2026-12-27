@@ -10,19 +10,34 @@ import {
 import { useConversation } from "./chat-provider";
 import { starters } from "@/content/company";
 import { interfaceLimits } from "@/config/features";
-import { BusinessEditor } from "@/features/business/business-editor";
-import { GoogleConnection } from "@/features/google/google-connection";
-import { useGoogleConnection } from "@/features/google/google-provider";
-import Link from "next/link";
 import { MessageContent } from "./message-content";
+import { useAnalysis } from "@/features/analysis/analysis-provider";
+import styles from "./intake.module.css";
 import { VoiceAgent } from "@/features/voice/voice-agent";
 export function Conversation({ compact = false }: { compact?: boolean }) {
   const chat = useConversation();
-  const google = useGoogleConnection();
+  const analysis = useAnalysis();
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const id = useId();
   const [voiceBusy, setVoiceBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [confirmationError, setConfirmationError] = useState("");
+  const fieldLabels = [
+    ["businessName", "Business name"], ["category", "Business category"],
+    ["offer", "Products or services"], ["audience", "Target customers"], ["goals", "Goals"],
+  ] as const;
+  const hasDetails = fieldLabels.some(([key]) => chat.context[key].trim());
+  const completeDetails = fieldLabels.every(([key]) => chat.context[key].trim());
+  const lastAssistant = chat.messages.findLast(message => message.role === "assistant")?.text || "";
+  const asksBusinessType = !chat.context.category && /(?:what|which)\s+(?:kind|type|category).*business|business\s+(?:type|category)|what\s+(?:kind|type)\s+of\s+(?:work|services)/i.test(lastAssistant);
+  async function confirmDetails() {
+    if (!completeDetails || chat.busy || confirming) return;
+    setConfirming(true); setConfirmationError("");
+    try { await chat.saveContext({ ...chat.context }); }
+    catch (cause) { setConfirmationError(cause instanceof Error ? cause.message : "Your details could not be confirmed. Please try again."); }
+    finally { setConfirming(false); }
+  }
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [chat.messages, chat.busy]);
@@ -47,10 +62,9 @@ export function Conversation({ compact = false }: { compact?: boolean }) {
             {starters.map((starter) => (
               <button
                 key={starter}
-                disabled={chat.busy || voiceBusy}
+                disabled={!chat.available || chat.loading || chat.busy || voiceBusy}
                 onClick={() => {
-                  chat.setDraft(starter);
-                  input.current?.focus();
+                  void chat.send(starter);
                 }}
               >
                 {starter}
@@ -88,26 +102,25 @@ export function Conversation({ compact = false }: { compact?: boolean }) {
           <div ref={end} />
         </div>
       )}
-      <div className="composer-area">
-        {chat.context.businessName && !chat.context.confirmed && (
-          <div className="inline-business-review">
-            <p>Does this sound right? Review the details we’ve understood.</p>
-            <BusinessEditor />
-          </div>
-        )}
-        {chat.context.confirmed && (
-          <>
-            <div className="context-ready">
-              Business details confirmed. Google connection is optional.
+      {hasDetails && (
+        <section className={styles.details} aria-labelledby={`${id}-understood`}>
+          <h2 id={`${id}-understood`}>What we’ve understood</h2>
+          <dl>{fieldLabels.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{chat.context[key] || "Not provided yet"}</dd></div>)}</dl>
+          {chat.context.confirmed ? <p role="status">Details confirmed. Google connection is optional.</p> : <>
+            <div className={styles.actions}>
+              <button type="button" className="button outline" disabled={!completeDetails || chat.busy || confirming || chat.loading} onClick={() => void confirmDetails()}>{confirming ? "Confirming…" : "Confirm details"}</button>
+              <button type="button" className="text-link" disabled={chat.busy || confirming} onClick={() => window.dispatchEvent(new Event("branvidia:review-business"))}>Edit details</button>
             </div>
-            <GoogleConnection inline />
-            {google.status?.selectedProfile && (
-              <p className="privacy-line">
-                {google.status.selectedProfile.source === "demo" ? "Fictional demo selected. " : "Google profile selected. "}<Link href="/workspace?view=report" onClick={() => window.dispatchEvent(new Event("branvidia:open-report"))}>{google.status.selectedProfile.source === "demo" ? "Continue to demo analysis" : "Continue to Google analysis"}</Link>
-              </p>
-            )}
-          </>
-        )}
+            {!completeDetails && <p>Fill in all five details before confirming. You can keep chatting or choose Edit details.</p>}
+            {chat.busy && <p>Stop the current reply before confirming or editing details.</p>}
+          </>}
+          {chat.context.confirmed && <button type="button" className="text-link" disabled={chat.busy} onClick={() => window.dispatchEvent(new Event("branvidia:review-business"))}>Edit details</button>}
+          {confirmationError && <p role="alert">{confirmationError}</p>}
+        </section>
+      )}
+      {analysis.state.status === "complete" && analysis.state.report && <p className={styles.ready} role="status">Your report is ready. <button type="button" className="text-link" onClick={() => window.dispatchEvent(new Event("branvidia:open-report"))}>Open your report</button></p>}
+      <div className="composer-area">
+        {asksBusinessType && !chat.busy && <div className={styles.quickReplies} role="group" aria-label="Business type suggestions">{["Local shop", "Professional services", "Restaurant or café"].map(category => <button key={category} type="button" disabled={!chat.available || voiceBusy} onClick={() => void chat.send(`My business category is ${category}.`)}>{category}</button>)}</div>}
         {chat.error && (
           <div className="chat-error" role="alert" aria-label="Chat error">
             <p>{chat.error}</p>
@@ -181,7 +194,11 @@ export function Conversation({ compact = false }: { compact?: boolean }) {
           </div>
         </form>
         <p id={`${id}-availability`} className="composer-note">
-          {chat.loading
+          {chat.busy
+            ? "Stop the current reply to send another message. "
+            : voiceBusy
+              ? "Finish or cancel the voice turn to send a text message. "
+              : chat.loading
             ? "Loading your conversation…"
             : !chat.available
               ? "AI chat is unavailable until its API connection is configured. "

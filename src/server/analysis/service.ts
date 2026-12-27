@@ -16,6 +16,7 @@ import {
 } from "./model";
 
 type Job = {
+  startedAt?: string;
   id: string;
   guest: GuestSession;
   profileKey: string;
@@ -122,6 +123,7 @@ export function analysisStatus(session: GuestSession): AnalysisState {
   return {
     status: job.status,
     stage: job.stage,
+    ...(job.startedAt ? { startedAt: job.startedAt } : {}),
     report: job.report,
     ...(job.error ? { error: job.error } : {}),
   };
@@ -164,12 +166,13 @@ export function startAnalysis(session: GuestSession): AnalysisState {
   durablePut("analysis-budget", "global", store.recent, now + 60_000);
   const job: Job = {
     id: randomUUID(),
+    startedAt: new Date().toISOString(),
     guest: session,
     profileKey: profileKey(profile),
     contextVersion: session.context.version,
     controller: new AbortController(),
     status: "running",
-    stage: "photos",
+    stage: "queued",
     report: null,
   };
   store.jobs.set(session.id, job);
@@ -178,27 +181,20 @@ export function startAnalysis(session: GuestSession): AnalysisState {
   let timer: ReturnType<typeof setTimeout> | undefined;
   // Keep a concurrency slot until the underlying request actually settles.
   // A provider that ignores abort must not allow unlimited orphaned requests.
+  const advance = (stage: NonNullable<AnalysisState["stage"]>) => {
+    if (!current(session, job) || job.controller.signal.aborted) return;
+    job.stage = stage; persistJob(session, job);
+  };
   const request = (async () => {
-    if (profile.source === "demo")
-      return {
-        sections: await generateDemoSections(profile, job.controller.signal),
-        evidence: null,
-      };
-    job.stage = "reviews";
-    const evidence = await retrieveGoogleEvidence(
-      session,
-      job.controller.signal,
-    );
+    advance("profile");
+    if (profile.source === "demo") {
+      advance("reviews");
+      advance("photos");
+      return { sections: await generateDemoSections(profile, job.controller.signal, undefined, () => advance("report")), evidence: null };
+    }
+    const evidence = await retrieveGoogleEvidence(session, job.controller.signal, advance);
     if (!current(session, job)) throw new Error("Selection changed");
-    job.stage = "photos";
-    return {
-      sections: await generateGoogleSections(
-        profile,
-        evidence,
-        job.controller.signal,
-      ),
-      evidence,
-    };
+    return { sections: await generateGoogleSections(profile, evidence, job.controller.signal, undefined, () => advance("report")), evidence };
   })();
   void request.then(
     () => {

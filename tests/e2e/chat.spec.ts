@@ -139,7 +139,7 @@ test("customer reviews and corrects all business fields before confirming; Googl
     path: `docs/verification/phase-2-synthetic-${testInfo.project.name}-confirmed-business.png`,
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Continue without Google" }).click();
+  await expect(page.getByRole("button", { name: "Connect Google or explore demo", exact: true })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Conversation", exact: true }),
   ).toBeVisible();
@@ -341,7 +341,7 @@ test("stale business save preserves edits, explains conflict and allows cancella
   ).toHaveCount(0);
 });
 
-test("assistant formatting is readable and live profiles have an analysis link", async ({ page }) => {
+test("assistant formatting is readable and live profiles have one next analysis action", async ({ page }) => {
   await page.route("**/api/session", route => route.fulfill({ json: {
     messages: [{ id: "formatted", role: "assistant", text: "**Your business summary**\n\n- Review your details\n- Choose an optional profile" }],
     context: { ...syntheticContext, confirmed: true }, availability: { chat: true, voice: false },
@@ -352,5 +352,5 @@ test("assistant formatting is readable and live profiles have an analysis link",
   await page.goto("/workspace");
   await expect(page.locator(".message-content strong")).toHaveText("Your business summary");
   await expect(page.locator(".message-content li")).toHaveCount(2);
-  await expect(page.getByRole("link", { name: "Continue to Google analysis" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Analyze profile", exact: true })).toBeVisible();
 });

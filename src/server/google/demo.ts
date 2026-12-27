@@ -35,7 +35,7 @@ export function demoLocations(accountName: string): GoogleLocationsResponse {
       403,
     );
   return {
-    locations: locations.map((location) => ({ ...location })),
+    locations: locations.map((location) => ({ ...location, category: "Fruit and vegetable shop" })),
     complete: true,
   };
 }

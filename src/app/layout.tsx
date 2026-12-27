@@ -9,6 +9,9 @@ import "@fontsource/plus-jakarta-sans/700.css";
 import "./globals.css";
 import "./brand-tokens.css";
 import { ChatProvider } from "@/features/chat/chat-provider";
+import { GoogleDialogHost } from "@/features/google/google-connection";
+import { BusinessEditor } from "@/features/business/business-editor";
+import { AnalysisProvider } from "@/features/analysis/analysis-provider";
 import { GoogleProvider } from "@/features/google/google-provider";
 import { parseEnvironment } from "@/config/environment";
 const environment = parseEnvironment({ APP_URL: process.env.APP_URL });
@@ -32,7 +35,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <ChatProvider><GoogleProvider>{children}</GoogleProvider></ChatProvider>
+        <ChatProvider><GoogleProvider><AnalysisProvider><GoogleDialogHost/><BusinessEditor showTrigger={false}/>{children}</AnalysisProvider></GoogleProvider></ChatProvider>
       </body>
     </html>
   );

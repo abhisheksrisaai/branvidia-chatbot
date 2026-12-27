@@ -30,8 +30,9 @@ export type AnalysisReport = {
   sections: AnalysisSections;
 };
 export type AnalysisState = {
+  startedAt?: string;
   status: "idle" | "running" | "complete" | "failed" | "cancelled";
-  stage: "reviews" | "photos" | "report" | null;
+  stage: "queued" | "profile" | "reviews" | "photos" | "report" | null;
   report: AnalysisReport | null;
   error?: string;
 };

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "realChat": true,
+  "realDemoAnalyses": 2,
+  "validation": true,
+  "readyWhileAway": true,
+  "copyReply": true,
+  "pdf": true,
+  "savedBusinesses": 2,
+  "physicalKeyboard": false,
+  "liveGoogleAuthorization": false
+}

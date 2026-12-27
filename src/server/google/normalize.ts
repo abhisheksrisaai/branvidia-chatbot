@@ -109,6 +109,7 @@ export function normalizeLocation(raw: RawLocation): GoogleLocation {
     name: raw.name,
     title: raw.title || "Untitled business",
     address: address(raw),
+    ...(raw.categories?.primaryCategory?.displayName ? { category: raw.categories.primaryCategory.displayName } : {}),
   };
 }
 export function normalizeProfile(

@@ -1,22 +1,19 @@
 "use client";
-
 import * as Dialog from "@radix-ui/react-dialog";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  Building2,
   Check,
-  Link2,
-  LockKeyhole,
+  Building2,
   RefreshCw,
-  ShieldCheck,
   Unplug,
   X,
 } from "lucide-react";
 import type { GoogleProfile } from "@/contracts/google";
 import { useConversation } from "@/features/chat/chat-provider";
 import { useGoogleConnection } from "./google-provider";
-
+import { googleCustomerError } from "./customer-errors";
+import styles from "./connection.module.css";
 function safeLink(value: string | null): string | undefined {
   if (!value) return;
   try {
@@ -34,27 +31,21 @@ function safeLink(value: string | null): string | undefined {
 
 function GoogleFeedback() {
   const google = useGoogleConnection();
-  const issue = google.error || google.status?.issue?.message;
-  return (
-    <>
-      {issue && (
-        <div
-          className="google-error"
-          role="alert"
-          aria-label="Google connection error"
-        >
-          <p>{issue}</p>
-        </div>
-      )}
-      {google.notice && (
-        <p className="google-notice" role="status">
-          {google.notice}
-        </p>
-      )}
-    </>
-  );
+  const detail = google.error || google.status?.issue?.message;
+  return detail ? (
+    <div
+      className="google-error"
+      role="alert"
+      aria-label="Google connection error"
+    >
+      <p>{googleCustomerError(google.status?.issue?.code, detail)}</p>
+      <details>
+        <summary>Technical details</summary>
+        <p>{detail}</p>
+      </details>
+    </div>
+  ) : null;
 }
-
 function ProfilePreview({ profile }: { profile: GoogleProfile }) {
   const demo = profile.source === "demo";
   const heading = demo ? "Demo profile details" : "Profile details from Google";
@@ -71,12 +62,12 @@ function ProfilePreview({ profile }: { profile: GoogleProfile }) {
     <section className="google-profile" aria-label={heading}>
       <div className="google-profile-source">
         <Check size={13} aria-hidden="true" />{" "}
-        {demo ? "Fictional demo data" : "Live Google data"}
+        {demo ? "Demo data" : "Live Google data"}
       </div>
       <h3>{heading}</h3>
       <h4>{profile.title}</h4>
       <p className="google-retrieved">
-        {demo ? "No Google authorization · Example details" : retrievedAt}
+        {demo ? "Fictional sample · No sign-in" : retrievedAt}
       </p>
       <dl className="google-profile-fields">
         <div>
@@ -136,11 +127,7 @@ function ProfilePreview({ profile }: { profile: GoogleProfile }) {
         </a>
       )}
       <p className="google-data-note">
-        {demo
-          ? "This profile is fictional and has not been retrieved from Google. "
-          : "These are the details Google returned for the selected profile. "}
-        Unavailable profile fields are shown without assumptions. Open Your report
-        for analysis status and available review/photo recommendations.
+        Open Your report for analysis status and recommendations.
       </p>
     </section>
   );
@@ -148,348 +135,352 @@ function ProfilePreview({ profile }: { profile: GoogleProfile }) {
 
 function ProfileChooser() {
   const google = useGoogleConnection();
-  const demo = google.status?.connection === "demo";
   const chat = useConversation();
-  const accountId = useId();
-  const locationId = useId();
+  const demo = google.status?.connection === "demo";
   const disabled = google.working || google.loading || chat.busy;
+  const reason = !chat.context.confirmed
+    ? "Confirm your business details first."
+    : chat.busy
+      ? "Stop the current reply to choose a profile."
+      : google.loading || google.working || google.locationsLoading
+        ? "Loading your profiles…"
+        : !google.locationName
+          ? "Choose a profile to continue."
+          : "";
   return (
     <div className="google-profile-picker">
-      <p>
-        {demo
-          ? "Choose a fictional demo account and profile to explore the flow. No Google account is connected."
-          : "Choose a business account, then the Business Profile you want to review."}
-      </p>
-      {google.loading && (
-        <p role="status">
-          {demo
-            ? "Loading demo profiles…"
-            : "Loading your Google business accounts…"}
+      {google.accounts && google.accounts.length > 1 && (
+        <fieldset className={styles.group} disabled={disabled}>
+          <legend>Choose a business account</legend>
+          {google.accounts.map((account) => (
+            <label className={styles.card} key={account.name}>
+              <input
+                type="radio"
+                name="business-account"
+                checked={google.accountName === account.name}
+                onChange={() => void google.chooseAccount(account.name)}
+              />
+              <span>
+                <strong>{account.displayName}</strong>
+                <span className={styles.badge}>{demo ? "Demo" : "Live"}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {google.loading && <p role="status">Loading your profiles…</p>}
+      {google.accounts?.length === 1 && (
+        <p className="google-data-note">
+          Business account: {google.accounts[0].displayName}
         </p>
       )}
-      {google.accounts && google.accounts.length > 0 && (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            void google.selectProfile();
-          }}
+      {google.accounts && !google.accountsComplete && (
+        <p className="google-partial">
+          Only part of your account list was returned. Refresh to check for more
+          accounts.
+        </p>
+      )}
+      {google.locationsLoading && (
+        <p role="status">Loading your Business Profiles…</p>
+      )}
+      {!!google.locations?.length && (
+        <fieldset
+          className={styles.group}
+          disabled={disabled || google.locationsLoading}
         >
-          <div className="google-select-field">
-            <label htmlFor={accountId}>
-              {demo ? "Demo business account" : "Google business account"}
+          <legend>Choose a Business Profile</legend>
+          {google.locations.map((location) => (
+            <label className={styles.card} key={location.name}>
+              <input
+                type="radio"
+                name="business-profile"
+                checked={google.locationName === location.name}
+                onChange={() => google.setLocationName(location.name)}
+              />
+              <Building2
+                className={styles.avatar}
+                size={28}
+                aria-hidden="true"
+              />
+              <span>
+                <strong>{location.title}</strong>
+                <span className={styles.badge}>{demo ? "Demo" : "Live"}</span>
+                <span>
+                  {location.category ||
+                    (google.status?.selectedProfile?.name === location.name
+                      ? google.status.selectedProfile.category
+                      : null) ||
+                    "Category unavailable"}
+                </span>
+                <span>{location.address || "Address not supplied"}</span>
+              </span>
             </label>
-            <select
-              id={accountId}
-              value={google.accountName}
-              disabled={disabled}
-              onChange={(event) =>
-                void google.chooseAccount(event.target.value)
-              }
-            >
-              <option value="">Choose an account</option>
-              {google.accounts.map((account) => (
-                <option value={account.name} key={account.name}>
-                  {account.displayName}
-                </option>
-              ))}
-            </select>
-          </div>
-          {!google.accountsComplete && (
-            <p className="google-partial">
-              Only part of your account list was returned. Refresh to check for
-              more accounts.
-            </p>
-          )}
-          {google.locationsLoading && (
-            <p role="status">Loading your Business Profiles…</p>
-          )}
-          {google.locations && google.locations.length > 0 && (
-            <div className="google-select-field">
-              <label htmlFor={locationId}>
-                {demo ? "Demo Business Profile" : "Business Profile"}
-              </label>
-              <select
-                id={locationId}
-                value={google.locationName}
-                disabled={disabled || google.locationsLoading}
-                onChange={(event) => google.setLocationName(event.target.value)}
-              >
-                <option value="">Choose a Business Profile</option>
-                {google.locations.map((location) => (
-                  <option value={location.name} key={location.name}>
-                    {location.title}
-                    {location.address ? ` — ${location.address}` : ""}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          {google.locations && google.locations.length === 0 && (
-            <p className="google-empty">
-              No Business Profiles were returned for this account. Choose
-              another account, or check that you own or manage a profile.
-            </p>
-          )}
-          {google.locations && !google.locationsComplete && (
-            <p className="google-partial">
-              Only part of your Business Profile list was returned. Refresh to
-              check for more profiles.
-            </p>
-          )}
+          ))}
+        </fieldset>
+      )}
+      {google.locations?.length === 0 && (
+        <p className="google-empty">
+          No Business Profiles were returned for this account. Choose another
+          account, or check that you own or manage a profile.
+        </p>
+      )}
+      {google.locations && !google.locationsComplete && (
+        <p className="google-partial">
+          Only part of your Business Profile list was returned. Refresh to check
+          for more profiles.
+        </p>
+      )}
+      {google.accounts?.length === 0 && (
+        <p className="google-empty">
+          No business accounts were found. Try another Google account, explore
+          the demo, or keep chatting.
+        </p>
+      )}
+      {!!google.accounts?.length && (
+        <>
           <button
             className="button primary full"
-            type="submit"
             disabled={
               disabled ||
               google.locationsLoading ||
               !google.locationName ||
               !chat.context.confirmed
             }
+            onClick={() => void google.selectProfile()}
           >
-            <Building2 size={15} aria-hidden="true" />
             {google.working
               ? "Loading profile…"
               : demo
                 ? "Use this demo profile"
                 : "Use this Business Profile"}
           </button>
-        </form>
-      )}
-      {google.accounts && google.accounts.length === 0 && (
-        <p className="google-empty">
-          No Google business accounts were returned. Try another Google account,
-          or keep chatting.
-        </p>
-      )}
-      {!chat.context.confirmed && (
-        <p className="google-data-note">
-          Review and confirm your business details before choosing a profile.
-        </p>
+          {reason && <p className="google-data-note">{reason}</p>}
+        </>
       )}
       <div className="google-secondary-actions">
         <button
-          type="button"
           className="text-link"
           disabled={disabled}
           onClick={() => void google.reload()}
         >
-          <RefreshCw size={13} aria-hidden="true" />
+          <RefreshCw size={13} />
           {demo ? "Refresh demo profiles" : "Refresh Google profiles"}
         </button>
         <button
-          type="button"
           className="text-link"
           disabled={disabled}
           onClick={() => void google.disconnect()}
         >
-          <Unplug size={13} aria-hidden="true" />
+          <Unplug size={13} />
           {demo ? "Exit demo" : "Disconnect Google"}
         </button>
       </div>
     </div>
   );
 }
-
-function DemoOption() {
-  const google = useGoogleConnection();
-  const chat = useConversation();
-  return (
-    <div className="google-demo-option">
-      <button
-        className="button outline full"
-        disabled={
-          google.loading ||
-          google.working ||
-          chat.busy ||
-          !chat.context.confirmed
-        }
-        onClick={() => void google.useDemo()}
-      >
-        <Building2 size={15} aria-hidden="true" />
-        Use demo profile
-      </button>
-      <p className="google-data-note">
-        Explore realistic fictional records without connecting Google. Demo data
-        does not describe your business.
-      </p>
-    </div>
-  );
-}
-
-function GoogleDialog({
-  trigger,
-  liveOnly = false,
-}: {
-  trigger: ReactNode;
-  liveOnly?: boolean;
-}) {
+export function GoogleDialogHost() {
   const google = useGoogleConnection();
   const chat = useConversation();
   const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState<"live" | "demo" | null>(null);
   const [agreed, setAgreed] = useState(false);
-  const [showLiveConsent, setShowLiveConsent] = useState(false);
-  const consentId = useId();
-  const connected = google.status?.connection === "connected";
-  const demo = google.status?.connection === "demo";
-  const profileFlow = (connected || demo) && !liveOnly && !showLiveConsent;
-  const reconnect = google.status?.connection === "reconnect_required";
-  const eligible = chat.context.confirmed && !chat.busy && !chat.loading;
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const connected = ["connected", "demo"].includes(
+    google.status?.connection || "",
+  );
+  useEffect(() => {
+    const show = () => {
+      previousFocus.current = document.activeElement as HTMLElement;
+      setChoice(null);
+      setAgreed(false);
+      setOpen(true);
+    };
+    const selected = () => setOpen(false);
+    window.addEventListener("branvidia:connect-google", show);
+    window.addEventListener("branvidia:profile-selected", selected);
+    return () => {
+      window.removeEventListener("branvidia:connect-google", show);
+      window.removeEventListener("branvidia:profile-selected", selected);
+    };
+  }, []);
+  const busy = google.loading || google.working || chat.busy || chat.loading;
+  const eligible = chat.context.confirmed && !busy;
+  const reason = !chat.context.confirmed
+    ? "Confirm your business details first."
+    : chat.busy
+      ? "Stop the current reply to connect."
+      : busy
+        ? "Checking your connection…"
+        : !choice
+          ? "Choose your real profile or demo data."
+          : choice === "live" && !google.status?.configured
+            ? "Google sign-in isn't configured here. Choose Demo data to explore."
+            : choice === "live" && !agreed
+              ? "Agree to the Google connection before continuing."
+              : "";
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(value) => {
-        setOpen(value);
-        if (!value) {
-          setAgreed(false);
-          setShowLiveConsent(false);
-        }
+        if (!google.working) setOpen(value);
       }}
     >
-      <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="modal-overlay" />
         <Dialog.Content
           className="modal google-consent-modal"
-          onEscapeKeyDown={() => setAgreed(false)}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            previousFocus.current?.focus();
+          }}
         >
           <Dialog.Title className="modal-title">
             Your Google connection
           </Dialog.Title>
           <Dialog.Description className="modal-description">
-            You choose whether to connect. Your conversation stays available.
+            Choose what to explore. Google connection is optional; your
+            conversation stays available.
           </Dialog.Description>
           <div className="google-consent-body">
-            <div className="google-permission-heading">
-              <ShieldCheck size={27} aria-hidden="true" />
-              <div>
-                <h3>
-                  {profileFlow
-                    ? demo
-                      ? "Explore a fictional profile"
-                      : "Choose what to review"
-                    : "Connect only when you’re ready"}
-                </h3>
-                <p>
-                  {demo && profileFlow
-                    ? "Fictional demo data · No Google authorization"
-                    : "Optional access to a profile you own or manage."}
-                </p>
-              </div>
-            </div>
-            {profileFlow ? (
+            {connected && !choice ? (
               <>
                 <GoogleFeedback />
-                {google.status?.selectedProfile && (
-                  <ProfilePreview profile={google.status.selectedProfile} />
+                {google.status?.selectedProfile ? (
+                  <>
+                    <ProfilePreview profile={google.status.selectedProfile} />
+                    <p>
+                      Your profile is selected. Open Your report to view
+                      progress, start analysis or read its findings.
+                    </p>
+                  </>
+                ) : (
+                  <ProfileChooser />
                 )}
-                <ProfileChooser />
-                {demo && (
-                  <button
-                    className="button outline full"
-                    disabled={google.working || google.loading}
-                    onClick={() => setShowLiveConsent(true)}
-                  >
-                    Connect a real Google account
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </button>
-                )}
+                <button
+                  className="text-link"
+                  disabled={busy}
+                  onClick={() =>
+                    setChoice(
+                      google.status?.connection === "demo" ? "live" : "demo",
+                    )
+                  }
+                >
+                  Choose another source
+                </button>
               </>
             ) : (
               <>
-                <p>
-                  Continue on Google to choose an account and allow access to
-                  your Business Profiles. After you return, you’ll choose the
-                  profile whose business details you want to review.
-                </p>
-                <div className="google-permission-scope">
-                  <h4>What Google will ask for</h4>
-                  <p>
-                    The <strong>business.manage</strong> permission can allow
-                    management of Business Profiles. This assistant uses it only
-                    to read your accounts and profile details. It won’t edit
-                    your profile, publish posts or send review replies.
-                  </p>
-                </div>
-                <p>
-                  Connecting retrieves profile information. Review and photo
-                  analysis runs separately when you choose Analyze in Your report. You can
-                  disconnect and remove this conversation’s access at any time.
-                </p>
-                {!eligible && (
-                  <p className="google-callout">
-                    {chat.busy
-                      ? "Wait for the current reply or stop it before connecting."
-                      : "Review and confirm your business details before connecting Google."}
-                  </p>
-                )}
-                {!google.loading && !google.status?.configured && (
-                  <p className="google-callout">
-                    Google connection needs setup. You can keep chatting. No
-                    authorization has been requested.
-                  </p>
-                )}
-                {reconnect && (
-                  <p className="google-callout">
-                    Your Google authorization needs to be renewed. Continue to
-                    Google to reconnect.
-                  </p>
+                <fieldset className={styles.group}>
+                  <legend>Choose a profile source</legend>
+                  <label className={styles.card}>
+                    <input
+                      type="radio"
+                      name="profile-source"
+                      value="live"
+                      checked={choice === "live"}
+                      onChange={() => {
+                        setChoice("live");
+                        setAgreed(false);
+                      }}
+                    />
+                    <span>
+                      <strong>Your real Google profile</strong>
+                      <span>
+                        Sign in with Google to review a profile you manage. This
+                        app only reads information.
+                      </span>
+                    </span>
+                  </label>
+                  <label className={styles.card}>
+                    <input
+                      type="radio"
+                      name="profile-source"
+                      value="demo"
+                      checked={choice === "demo"}
+                      onChange={() => {
+                        setChoice("demo");
+                        setAgreed(false);
+                      }}
+                    />
+                    <span>
+                      <strong>Demo data</strong>
+                      <span>
+                        Explore a fictional sample without signing in. It does
+                        not describe your business.
+                      </span>
+                    </span>
+                  </label>
+                </fieldset>
+                {choice === "live" && (
+                  <>
+                    <p>
+                      Google may ask for broad permission to manage Business
+                      Profiles. This assistant uses that permission only to read
+                      profile information, reviews and available photos. It does
+                      not edit profiles, publish posts or send replies.
+                    </p>
+                    <label className="google-consent-checkbox">
+                      <input
+                        type="checkbox"
+                        checked={agreed}
+                        disabled={!eligible || !google.status?.configured}
+                        onChange={(event) => setAgreed(event.target.checked)}
+                      />
+                      <span>
+                        I agree to connect my Google account for profile
+                        retrieval.
+                      </span>
+                    </label>
+                  </>
                 )}
                 <GoogleFeedback />
-                <label className="google-consent-checkbox" htmlFor={consentId}>
-                  <input
-                    id={consentId}
-                    type="checkbox"
-                    checked={agreed}
-                    disabled={
-                      !eligible ||
-                      !google.status?.configured ||
-                      google.working ||
-                      google.loading
-                    }
-                    onChange={(event) => setAgreed(event.target.checked)}
-                  />
-                  <span>
-                    I agree to connect my Google account for profile retrieval.
-                  </span>
-                </label>
                 <button
                   className="button primary full"
                   disabled={
-                    !agreed ||
                     !eligible ||
-                    !google.status?.configured ||
-                    google.working ||
-                    google.loading
+                    !choice ||
+                    (choice === "live" &&
+                      (!agreed || !google.status?.configured))
                   }
-                  onClick={() => void google.connect()}
+                  onClick={async () => {
+                    if (connected) {
+                      await google.disconnect();
+                      return;
+                    }
+                    if (choice === "live") await google.connect();
+                    else if (choice === "demo") {
+                      await google.useDemo();
+                      setChoice(null);
+                    }
+                  }}
                 >
-                  <Link2 size={16} aria-hidden="true" />
-                  {google.working ? "Opening Google…" : "Continue to Google"}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  {google.working
+                    ? "Connecting…"
+                    : connected
+                      ? "Disconnect current source to continue"
+                      : "Continue"}
                 </button>
-                {!demo && <DemoOption />}
-                <Dialog.Close asChild>
-                  <button
-                    className="text-link google-modal-decline"
-                    disabled={google.working || google.loading}
-                    onClick={() => void google.decline()}
-                  >
-                    Keep chatting without Google
-                  </button>
-                </Dialog.Close>
+                {reason && <p className="google-data-note">{reason}</p>}
               </>
             )}
-            <p className="privacy-line">
-              <LockKeyhole size={14} aria-hidden="true" />
-              {demo && profileFlow
-                ? "Demo data uses no Google account or authorization."
-                : "Enter your Google password only on Google."}
-            </p>
+            <button
+              className="text-link"
+              disabled={google.working}
+              onClick={() => {
+                if (choice) {
+                  setChoice(null);
+                  setAgreed(false);
+                } else setOpen(false);
+              }}
+            >
+              Back
+            </button>
           </div>
           <Dialog.Close asChild>
             <button
               className="icon-button modal-close"
               aria-label="Close Google connection"
+              disabled={google.working}
             >
               <X size={20} />
             </button>
@@ -499,78 +490,23 @@ function GoogleDialog({
     </Dialog.Root>
   );
 }
-
 export function GoogleInformation() {
   return (
-    <GoogleDialog
-      trigger={
-        <button className="button outline full">
-          <Link2 size={16} aria-hidden="true" />
-          About connecting Google
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </button>
+    <button
+      className="button outline full"
+      onClick={() =>
+        window.dispatchEvent(new Event("branvidia:connect-google"))
       }
-    />
+    >
+      Connect Google
+    </button>
   );
 }
-
 export function GoogleConnection({ inline = false }: { inline?: boolean }) {
   const google = useGoogleConnection();
-  const chat = useConversation();
-  const connected = google.status?.connection === "connected";
   const demo = google.status?.connection === "demo";
-  const profileFlow = connected || demo;
-  const reconnect = google.status?.connection === "reconnect_required";
   const profile = google.status?.selectedProfile;
-  const declined = google.status?.consent === "declined" || chat.googleDeclined;
-  const label = google.loading
-    ? "Checking connection…"
-    : reconnect
-      ? "Reconnect needed"
-      : demo
-        ? "Fictional demo data"
-        : profile
-          ? "Profile selected"
-          : connected
-            ? "Google authorized"
-            : "Not connected";
-  if (inline) {
-    return (
-      <section
-        className="google-inline"
-        aria-label="Google connection in conversation"
-      >
-        <div>
-          <p className="google-inline-title">
-            {profile ? profile.title : "A closer look at your business"}
-          </p>
-          <p>
-            {demo
-              ? "Fictional demo data · No Google authorization"
-              : profile
-                ? "Your selected profile is ready to review."
-                : declined
-                  ? "You can keep chatting without Google."
-                  : "Connect Google if you’d like to review your Business Profile."}
-          </p>
-        </div>
-        <GoogleDialog
-          trigger={
-            <button className="button outline">
-              {demo
-                ? "Review demo profile"
-                : connected
-                  ? "Review Google connection"
-                  : reconnect
-                    ? "Reconnect Google"
-                    : "Connect Google"}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </button>
-          }
-        />
-      </section>
-    );
-  }
+  if (inline) return null;
   return (
     <section
       className="connection-card google-connection"
@@ -581,87 +517,27 @@ export function GoogleConnection({ inline = false }: { inline?: boolean }) {
           G
         </span>
         <div>
-          <h3>{demo ? "Demo Business Profile" : "Google Business Profile"}</h3>
-          <span>{label}</span>
+          <h3>Google Business Profile</h3>
+          <span>
+            {google.loading
+              ? "Checking connection…"
+              : demo
+                ? "Demo data"
+                : google.status?.connection === "connected"
+                  ? "Google connected"
+                  : google.status?.connection === "reconnect_required"
+                    ? "Reconnect needed"
+                    : "Optional connection"}
+          </span>
         </div>
-        {connected ? (
-          <ShieldCheck size={16} aria-hidden="true" />
-        ) : (
-          <LockKeyhole size={16} aria-hidden="true" />
-        )}
       </div>
-      <p>
-        {demo
-          ? "Fictional demo data · No Google authorization. This example profile does not describe your business."
-          : connected
-            ? "Google authorization and API access are separate. Choose a profile to retrieve its available details."
-            : "Get a fuller picture of your presence, only with your permission."}
-      </p>
       <GoogleFeedback />
-      <GoogleInformation />
-      {profileFlow ? (
-        <>
-          {profile && <ProfilePreview profile={profile} />}
-          <ProfileChooser />
-          {demo && (
-            <GoogleDialog
-              liveOnly
-              trigger={
-                <button
-                  className="button outline full"
-                  disabled={google.working || google.loading}
-                >
-                  Connect a real Google account
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </button>
-              }
-            />
-          )}
-        </>
+      {profile ? (
+        <ProfilePreview profile={profile} />
+      ) : google.status?.connection === "connected" || demo ? (
+        <p>Choose a profile using the next-action bar.</p>
       ) : (
-        <>
-          {!google.loading && !google.status?.configured && (
-            <p className="google-setup-note">
-              Google connection needs setup. You can keep chatting.
-            </p>
-          )}
-          <DemoOption />
-          {reconnect && (
-            <GoogleDialog
-              trigger={
-                <button
-                  className="button primary full"
-                  disabled={chat.busy || !chat.context.confirmed}
-                >
-                  Reconnect Google
-                </button>
-              }
-            />
-          )}
-          {chat.context.confirmed &&
-            (declined ? (
-              <p role="status">
-                You can keep chatting without connecting Google.
-              </p>
-            ) : (
-              <button
-                className="text-link google-decline"
-                disabled={google.working || google.loading}
-                onClick={() => void google.decline()}
-              >
-                Continue without Google
-              </button>
-            ))}
-          {google.error && (
-            <button
-              className="text-link"
-              disabled={google.loading || google.working}
-              onClick={() => void google.reload()}
-            >
-              Retry Google connection status
-            </button>
-          )}
-        </>
+        <p>Use the next-action bar to connect Google or explore demo data.</p>
       )}
     </section>
   );

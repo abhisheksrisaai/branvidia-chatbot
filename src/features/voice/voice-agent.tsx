@@ -33,6 +33,8 @@ export function VoiceAgent({
   const [transcript, setTranscript] = useState("");
   const [reply, setReply] = useState("");
   const [audioBlocked, setAudioBlocked] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const recordingStarted = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const chunks = useRef<BlobPart[]>([]);
@@ -55,6 +57,12 @@ export function VoiceAgent({
     player.current?.pause();
     if (audioUrl.current) URL.revokeObjectURL(audioUrl.current);
   }, []);
+
+  useEffect(() => {
+    if (stage !== "recording") return;
+    const interval = setInterval(() => setRecordingSeconds(Math.min(maxAudioSeconds, Math.floor((Date.now() - recordingStarted.current) / 1000))), 250);
+    return () => clearInterval(interval);
+  }, [stage, maxAudioSeconds]);
 
   const stopPlayback = useCallback(() => {
     player.current?.pause();
@@ -212,6 +220,8 @@ export function VoiceAgent({
         else setStage("idle");
       };
       active.start();
+      recordingStarted.current = Date.now();
+      setRecordingSeconds(0);
       setStage("recording");
       timer.current = setTimeout(() => stopCapture(false), maxAudioSeconds * 1000);
     } catch {
@@ -262,8 +272,8 @@ export function VoiceAgent({
             )}
             {stage === "recording" && (
               <>
-                <span className={styles.recording}><span /> Recording · up to {maxAudioSeconds} seconds</span>
-                <button type="button" className="button primary" onClick={() => stopCapture(false)}><Square size={15} /> Send voice message</button>
+                <span className={styles.recording}><span /> Recording <time aria-label="Recording duration">{Math.floor(recordingSeconds / 60)}:{String(recordingSeconds % 60).padStart(2, "0")}</time> · up to {maxAudioSeconds} seconds</span>
+                <button type="button" className="button primary" onClick={() => stopCapture(false)}><Square size={15} /> Stop & review recording</button>
                 <button type="button" className="button outline" onClick={() => stopCapture(true)}>Cancel</button>
               </>
             )}
@@ -283,8 +293,10 @@ export function VoiceAgent({
               <>
                 <label className={styles.transcriptLabel} htmlFor="voice-transcript">Review or correct what I heard</label>
                 <textarea id="voice-transcript" className={styles.transcriptInput} value={transcript} maxLength={2000} onChange={(event) => setTranscript(event.target.value)} />
+                <p className={styles.previewNote}>This preview has not been sent to the assistant. Correct it, then Send or Cancel.</p>
+                {(!transcript.trim() || chatBusy) && <p className={styles.previewNote}>{chatBusy ? "Stop the current reply before sending this transcript." : "Add or record a message before sending."}</p>}
                 <div className={styles.reviewActions}>
-                  <button type="button" className="button primary" disabled={!transcript.trim()} onClick={() => void sendTranscript()}>Send to assistant</button>
+                  <button type="button" className="button primary" disabled={!transcript.trim() || chatBusy} onClick={() => void sendTranscript()}>Send to assistant</button>
                   <button type="button" className="button outline" onClick={() => { setTranscript(""); setError(null); void startCapture(true); }}><Mic size={15} /> Record again</button>
                   <button type="button" className="button outline" onClick={() => { setTranscript(""); setStage("idle"); }}>Cancel</button>
                 </div>
@@ -309,6 +321,7 @@ export function VoiceAgent({
               }}><Play size={15} /> Play reply</button>
             )}
           </div>
+          <span className="sr-only" aria-live="polite">{stage === "recording" ? "Recording. Stop and review when ready." : stage === "reviewing" ? "Transcript ready to review before sending." : ""}</span>
           {error && <p className={styles.error} role="alert">{error}</p>}
           {reply && <div className={styles.exchange}><p><strong>You said</strong>{transcript}</p><p><strong>Assistant</strong>{reply}</p></div>}
           <p className={styles.note}><MicOff size={14} /> No camera, wake word or background recording. End voice to close the controls.</p>
