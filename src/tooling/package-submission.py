@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import re
 
 root = Path(__file__).resolve().parents[2]
-files = ["README.md", "THIRD_PARTY_NOTICES.md", "package.json", "package-lock.json", ".env.example", ".gitignore", ".prettierignore", "next.config.ts", "next-env.d.ts", "tsconfig.json", "eslint.config.mjs", "postcss.config.mjs", "playwright.config.ts", "vitest.config.ts"]
+files = ["LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "package.json", "package-lock.json", ".env.example", ".gitignore", ".prettierignore", "next.config.ts", "next-env.d.ts", "tsconfig.json", "eslint.config.mjs", "postcss.config.mjs", "playwright.config.ts", "vitest.config.ts"]
 for directory in ["src", "public", "tests", "docs"]:
     files += [str(p.relative_to(root)) for p in (root / directory).rglob("*") if p.is_file() and not p.is_symlink() and "__pycache__" not in p.parts]
 files += ["research/Branvidia Internship Task.pdf", "research/branvidia-business-research.md"]

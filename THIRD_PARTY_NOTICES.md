@@ -1,5 +1,7 @@
 # Interface asset notices
 
+The project MIT license covers original project code. It does not relicense Branvidia branding, the supplied company assignment brief, or third-party assets; their respective rights and notices apply.
+
 Manrope font files are distributed locally through `@fontsource/manrope`. The font's SIL Open Font License and copyright notice are reproduced in `public/licenses/manrope.txt` and served at `/licenses/manrope.txt`.
 
 Plus Jakarta Sans display fonts are distributed locally through `@fontsource/plus-jakarta-sans`; their license and copyright notice are reproduced in `public/licenses/plus-jakarta-sans.txt`.
